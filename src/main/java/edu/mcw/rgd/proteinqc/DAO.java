@@ -53,7 +53,7 @@ public class DAO {
                 "FROM variant_transcript vt, variant_map_data m " +
                 "WHERE m.map_key=? and chromosome=? " +
                 "  AND m.rgd_id=vt.variant_rgd_id AND m.map_key=vt.map_key " +
-                "  AND NVL(full_ref_aa_seq_key,0)<>0";
+                "  AND COALESCE(full_ref_aa_seq_key,0)<>0";
         JdbcTemplate jt = new JdbcTemplate(DataSourceFactory.getInstance().getCarpeNovoDataSource());
         List rows =  jt.query(sql, new Object[]{mapkey,chr}, new RowMapper() {
             public Object mapRow(ResultSet rs, int i) throws SQLException {
