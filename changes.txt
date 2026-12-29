@@ -1,3 +1,6 @@
+Dec 29, 2026
+  run.sh: fixed jar name (wrong since the May 2022 rename); email subject shows OK or FAILED
+
 Jun 18, 2026
   removed dead code (unused counters, fields, imports, commented-out SQL); updated dependencies
 
